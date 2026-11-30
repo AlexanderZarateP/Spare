@@ -55,3 +55,11 @@ schtasks /Query /TN "\Microsoft\Windows\Workplace Join\Automatic-Device-Join" /V
 
 schtasks /Run /TN "\Microsoft\Windows\Workplace Join\Automatic-Device-Join"
 
+
+
+
+
+
+Get-WinEvent -LogName "Microsoft-Windows-User Device Registration/Admin" -MaxEvents 20 |
+Select-Object TimeCreated,Id,LevelDisplayName,Message |
+Format-List
