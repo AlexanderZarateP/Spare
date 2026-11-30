@@ -23,3 +23,14 @@ Format-Table TaskName, TaskPath, State -AutoSize
 
 Get-CimInstance Win32_ComputerSystem |
 Format-List Name,Domain,PartOfDomain
+
+
+
+Get-Command Get-CimInstance
+
+
+
+Get-CimInstance Win32_ComputerSystem | Select-Object Name,Domain,PartOfDomain
+
+
+Get-CimInstance Win32_BIOS | Select-Object SerialNumber
