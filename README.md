@@ -15,3 +15,11 @@ Get-Service -Name dmwappushservice -ErrorAction SilentlyContinue
 Get-ScheduledTask |
 Where-Object {$_.TaskPath -like "*EnterpriseMgmt*"} |
 Format-Table TaskName, TaskPath, State -AutoSize
+
+
+
+
+
+
+Get-CimInstance Win32_ComputerSystem |
+Format-List Name,Domain,PartOfDomain
