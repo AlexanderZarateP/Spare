@@ -34,3 +34,24 @@ Get-CimInstance Win32_ComputerSystem | Select-Object Name,Domain,PartOfDomain
 
 
 Get-CimInstance Win32_BIOS | Select-Object SerialNumber
+
+
+
+
+nltest /dsgetdc:bns.bns
+
+
+
+
+
+
+Test-ComputerSecureChannel -Verbose
+
+
+gpupdate /force
+
+
+schtasks /Query /TN "\Microsoft\Windows\Workplace Join\Automatic-Device-Join" /V /FO LIST
+
+schtasks /Run /TN "\Microsoft\Windows\Workplace Join\Automatic-Device-Join"
+
